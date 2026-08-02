@@ -112,8 +112,15 @@ skipped, and admin routes are never exported — there is no server to
 authenticate against once the site is static.
 
 `APP_URL` becomes every canonical, Open Graph and internal link in the output, so
-it must match the URL the site is served from — including a subdirectory, which
-is how GitHub Pages serves a project repo (`/<repo>/`).
+it must match the URL the site is served from.
+
+> **Serve from a domain root, not a subdirectory.** This repo is named
+> `Ovidhub.github.io`, so GitHub Pages serves it at `https://ovidhub.github.io/`.
+> That matters: web font URLs baked into the compiled CSS by Vite, and image
+> paths stored in seeders (`/images/daniel-hero.png`), are root-relative and
+> **404 under a `/<repo>/` subpath**. Vite's `base` and `ASSET_URL` do not fix
+> the font case — the fonts plugin writes `/build/` regardless. Root hosting
+> avoids the whole problem.
 
 ### One-time setup
 
@@ -123,7 +130,7 @@ is how GitHub Pages serves a project repo (`/<repo>/`).
 
 That's it. [`.github/workflows/deploy-github-pages.yml`](.github/workflows/deploy-github-pages.yml)
 reads the correct base URL from `actions/configure-pages`, so there is nothing to
-configure by hand. The site lands at `https://<user>.github.io/<repo>/`.
+configure by hand. The site is live at <https://ovidhub.github.io>.
 
 > Requires a public repo on a free GitHub plan; Pages on private repos needs a
 > paid plan.
