@@ -116,21 +116,24 @@ it must match the domain the site is served from.
 
 ### One-time setup
 
-1. Create a Cloudflare Pages project (**Workers & Pages → Create → Pages → Direct
-   Upload**). Note the project name.
-2. Create an API token with the **Cloudflare Pages: Edit** permission.
+1. Create an API token with the **Cloudflare Pages: Edit** permission
+   (My Profile → API Tokens → Create Token → Custom token).
+2. Copy your **Account ID** from the Cloudflare dashboard sidebar.
 3. In the GitHub repo, add:
 
    | Kind | Name | Example |
    |---|---|---|
-   | Secret | `CLOUDFLARE_API_TOKEN` | the token from step 2 |
-   | Secret | `CLOUDFLARE_ACCOUNT_ID` | found in the Cloudflare dashboard sidebar |
-   | Variable | `CLOUDFLARE_PROJECT_NAME` | the project name from step 1 |
-   | Variable | `SITE_URL` | `https://your-project.pages.dev` |
+   | Secret | `CLOUDFLARE_API_TOKEN` | the token from step 1 |
+   | Secret | `CLOUDFLARE_ACCOUNT_ID` | the ID from step 2 |
+   | Variable | `CLOUDFLARE_PROJECT_NAME` | `daniel-portfolio` — created on first deploy |
+   | Variable | `SITE_URL` | `https://daniel-portfolio.pages.dev` |
    | Variable | `CONTACT_FORM_ENDPOINT` | *(optional — see below)* |
 
+   `SITE_URL` is `https://<CLOUDFLARE_PROJECT_NAME>.pages.dev` unless you attach
+   a custom domain.
+
 4. Push to `main`. [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml)
-   builds and deploys automatically.
+   creates the Pages project if it doesn't exist, then builds and deploys.
 
 ### The contact form
 
