@@ -1,18 +1,23 @@
-name: Deploy to Cloudflare Pages
+name: Deploy to GitHub Pages
 
 on:
   push:
     branches: [main]
   workflow_dispatch:
 
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
 # One deploy at a time; a newer push supersedes an in-flight run.
 concurrency:
-  group: pages-deploy
+  group: github-pages
   cancel-in-progress: true
 
 jobs:
-  deploy:
-    name: Build and deploy static site
+  build:
+    name: Build static site
     runs-on: ubuntu-latest
 
     steps:
@@ -48,21 +53,21 @@ jobs:
       - name: Build assets
         run: npm run build
 
+      # Reports where Pages will serve the site, e.g.
+      # https://ovidhub.github.io/portfolio — no manual configuration needed.
+      - name: Configure Pages
+        id: pages
+        uses: actions/configure-pages@v5
+
       # The site is generated from seeders, so a throwaway SQLite file is enough.
       # Nothing here outlives the job.
       - name: Prepare build database
         env:
-          # APP_URL becomes every canonical, Open Graph and internal link in the
-          # output, so it must match the domain the site is served from.
-          SITE_URL: ${{ vars.SITE_URL }}
+          SITE_URL: ${{ steps.pages.outputs.base_url }}
           # Optional: a Formspree/Basin endpoint. Unset means the contact form is
           # replaced by direct email and WhatsApp links rather than posting nowhere.
           CONTACT_FORM_ENDPOINT: ${{ vars.CONTACT_FORM_ENDPOINT }}
         run: |
-          if [ -z "$SITE_URL" ]; then
-            echo "::error::Repository variable SITE_URL is not set (e.g. https://your-project.pages.dev)"
-            exit 1
-          fi
           cp .env.example .env
           # Written into .env rather than passed as shell env so the value is
           # unambiguous and visible when debugging a failed build.
@@ -77,19 +82,26 @@ jobs:
       - name: Export static site
         run: php artisan site:export
 
-      # Idempotent: fails harmlessly when the project already exists, so the
-      # project never has to be hand-created in the dashboard first.
-      - name: Ensure Pages project exists
-        continue-on-error: true
-        uses: cloudflare/wrangler-action@v3
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages project create ${{ vars.CLOUDFLARE_PROJECT_NAME }} --production-branch=main
+      # Belt and braces: the Actions artifact path doesn't run Jekyll, but this
+      # guarantees underscore-prefixed files are never silently dropped.
+      - name: Disable Jekyll processing
+        run: touch dist/.nojekyll
 
-      - name: Deploy to Cloudflare Pages
-        uses: cloudflare/wrangler-action@v3
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
         with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy dist --project-name=${{ vars.CLOUDFLARE_PROJECT_NAME }} --branch=main
+          path: dist
+
+  deploy:
+    name: Deploy
+    needs: build
+    runs-on: ubuntu-latest
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

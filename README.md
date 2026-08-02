@@ -95,12 +95,12 @@ The seeder creates an admin account:
 - **Content:** Everything (name, bio, stats, contact details, social links, SEO
   defaults, images, CV) is editable under **Admin → Profile & SEO**.
 
-## Deployment (Cloudflare Pages — recommended)
+## Deployment (GitHub Pages — recommended)
 
 The public site has no runtime dependencies: every page is rendered from seeders
 and committed to git. `php artisan site:export` renders the whole site to static
-HTML, which Cloudflare Pages serves from its edge — free indefinitely, no cold
-start, and nothing that expires.
+HTML, which GitHub Pages serves from a CDN — free indefinitely, no cold start,
+and nothing that expires.
 
 ```bash
 APP_URL=https://your-project.pages.dev php artisan site:export   # → dist/
@@ -112,28 +112,28 @@ skipped, and admin routes are never exported — there is no server to
 authenticate against once the site is static.
 
 `APP_URL` becomes every canonical, Open Graph and internal link in the output, so
-it must match the domain the site is served from.
+it must match the URL the site is served from — including a subdirectory, which
+is how GitHub Pages serves a project repo (`/<repo>/`).
 
 ### One-time setup
 
-1. Create an API token with the **Cloudflare Pages: Edit** permission
-   (My Profile → API Tokens → Create Token → Custom token).
-2. Copy your **Account ID** from the Cloudflare dashboard sidebar.
-3. In the GitHub repo, add:
+1. In the repo: **Settings → Pages → Build and deployment → Source →
+   GitHub Actions**.
+2. Push to `main`.
 
-   | Kind | Name | Example |
-   |---|---|---|
-   | Secret | `CLOUDFLARE_API_TOKEN` | the token from step 1 |
-   | Secret | `CLOUDFLARE_ACCOUNT_ID` | the ID from step 2 |
-   | Variable | `CLOUDFLARE_PROJECT_NAME` | `daniel-portfolio` — created on first deploy |
-   | Variable | `SITE_URL` | `https://daniel-portfolio.pages.dev` |
-   | Variable | `CONTACT_FORM_ENDPOINT` | *(optional — see below)* |
+That's it. [`.github/workflows/deploy-github-pages.yml`](.github/workflows/deploy-github-pages.yml)
+reads the correct base URL from `actions/configure-pages`, so there is nothing to
+configure by hand. The site lands at `https://<user>.github.io/<repo>/`.
 
-   `SITE_URL` is `https://<CLOUDFLARE_PROJECT_NAME>.pages.dev` unless you attach
-   a custom domain.
+> Requires a public repo on a free GitHub plan; Pages on private repos needs a
+> paid plan.
 
-4. Push to `main`. [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml)
-   creates the Pages project if it doesn't exist, then builds and deploys.
+### Other static hosts
+
+`dist/` is plain HTML and works anywhere — Cloudflare Pages, Netlify, Vercel,
+S3, nginx. Export with `APP_URL` set to that host's URL and upload the folder.
+A Cloudflare Pages workflow lived at `.github/workflows/deploy-pages.yml` before
+commit `57ffcdf` if you want it back.
 
 ### The contact form
 
