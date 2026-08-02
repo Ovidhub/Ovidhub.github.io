@@ -95,6 +95,59 @@ The seeder creates an admin account:
 - **Content:** Everything (name, bio, stats, contact details, social links, SEO
   defaults, images, CV) is editable under **Admin → Profile & SEO**.
 
+## Deployment (Cloudflare Pages — recommended)
+
+The public site has no runtime dependencies: every page is rendered from seeders
+and committed to git. `php artisan site:export` renders the whole site to static
+HTML, which Cloudflare Pages serves from its edge — free indefinitely, no cold
+start, and nothing that expires.
+
+```bash
+APP_URL=https://your-project.pages.dev php artisan site:export   # → dist/
+```
+
+The command exports `/`, `/projects`, every published project and post, `/blog`,
+`/funnel`, `sitemap.xml`, `robots.txt` and a `404.html`. Unpublished work is
+skipped, and admin routes are never exported — there is no server to
+authenticate against once the site is static.
+
+`APP_URL` becomes every canonical, Open Graph and internal link in the output, so
+it must match the domain the site is served from.
+
+### One-time setup
+
+1. Create a Cloudflare Pages project (**Workers & Pages → Create → Pages → Direct
+   Upload**). Note the project name.
+2. Create an API token with the **Cloudflare Pages: Edit** permission.
+3. In the GitHub repo, add:
+
+   | Kind | Name | Example |
+   |---|---|---|
+   | Secret | `CLOUDFLARE_API_TOKEN` | the token from step 2 |
+   | Secret | `CLOUDFLARE_ACCOUNT_ID` | found in the Cloudflare dashboard sidebar |
+   | Variable | `CLOUDFLARE_PROJECT_NAME` | the project name from step 1 |
+   | Variable | `SITE_URL` | `https://your-project.pages.dev` |
+   | Variable | `CONTACT_FORM_ENDPOINT` | *(optional — see below)* |
+
+4. Push to `main`. [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml)
+   builds and deploys automatically.
+
+### The contact form
+
+A static host can't run the Laravel contact controller. Set
+`CONTACT_FORM_ENDPOINT` to a third-party form endpoint (Formspree, Basin, a
+Cloudflare Pages Function) and the form posts there instead.
+
+Leave it unset and the exported site **replaces the form** with direct email and
+WhatsApp links. That is deliberate: a form that posts into the void loses
+enquiries silently, which is worse than not offering one.
+
+### Editing content
+
+Content lives in `database/seeders/`. Edit, commit, push — the workflow re-seeds
+a throwaway database at build time and re-renders. Run the admin panel locally
+(`php artisan serve`) when you want a UI for it.
+
 ## Deployment (Render)
 
 [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/Ovidhub/portfolio)
@@ -114,12 +167,18 @@ blueprint for one-click deployment on [Render](https://render.com).
 The entrypoint sets `APP_URL` automatically from Render's external URL, so
 canonical, Open Graph and sitemap links are correct.
 
-> **Free-tier note:** Render's free filesystem is ephemeral, so the SQLite
-> database is recreated and re-seeded on every deploy/restart. Seeded content
-> (profile, projects, blog) always appears, but contact messages and admin
-> uploads won't persist. For persistence, attach a managed database or disk and
-> remove the auto-seed line in `docker/entrypoint.sh`. Free services also sleep
-> after inactivity and cold-start in ~30s.
+> **Free-tier notes:**
+> - `render.yaml` provisions a **managed Postgres** database, so posts,
+>   testimonials, settings and contact messages persist across restarts.
+>   Projects are the exception: `docker/entrypoint.sh` re-runs `ProjectSeeder`
+>   on every boot, so edit projects in the seeder, not the admin panel.
+> - **Render's free Postgres is deleted about 30 days after creation.** When it
+>   goes, `migrate` fails on boot and the whole service stops responding — not
+>   just the database. Watch for this, or point `DB_*` at an external free
+>   Postgres (Neon, Supabase) that doesn't expire.
+> - Free web services sleep after inactivity and cold-start in ~50s.
+>
+> The Cloudflare Pages route above avoids all three problems.
 
 ## Testing
 

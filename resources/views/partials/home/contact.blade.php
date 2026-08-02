@@ -45,6 +45,33 @@
             </div>
 
             {{-- Form --}}
+            @php
+                // On a static export there is no Laravel backend to post to, so the
+                // form either targets a third-party endpoint or is replaced by the
+                // direct contact routes. A form that posts into the void is worse
+                // than no form at all.
+                $staticEndpoint = config('export.form_endpoint');
+                $isStatic = config('export.static', false);
+                $formAction = $isStatic ? $staticEndpoint : route('contact.store');
+            @endphp
+
+            @if ($isStatic && ! $staticEndpoint)
+                <div data-reveal class="bg-white rounded-2xl p-8 md:p-10 flex flex-col justify-center">
+                    <h3 class="text-2xl font-bold text-[#1a3c2a]">Start a conversation</h3>
+                    <p class="text-gray-600 mt-3">Tell me what you're building, roughly when you need it, and the budget you have in mind. I'll come back with how I'd approach it.</p>
+
+                    <a href="{{ $settings->cta_href }}" class="mt-7 inline-flex items-center justify-center gap-3 bg-[#1a3c2a] text-white px-6 py-4 rounded-xl font-semibold hover:bg-[#2d5a3d] transition-colors">
+                        {{ $settings->cta_text }}
+                        <span class="bg-[#f5a623] rounded-full p-1"><x-icon name="arrow-right" class="w-4 h-4 text-[#1a3c2a]" /></span>
+                    </a>
+
+                    @if ($settings->whatsapp)
+                        <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $settings->whatsapp) }}" target="_blank" rel="noopener" class="mt-3 inline-flex items-center justify-center gap-3 border-2 border-[#1a3c2a] text-[#1a3c2a] px-6 py-4 rounded-xl font-semibold hover:bg-[#1a3c2a] hover:text-white transition-colors">
+                            Message on WhatsApp
+                        </a>
+                    @endif
+                </div>
+            @else
             <div data-reveal class="bg-white rounded-2xl p-8 md:p-10">
                 @if (session('contact_success'))
                     <div class="mb-6 bg-green-50 border border-green-200 text-green-800 px-4 py-3 rounded-xl flex items-center gap-2">
@@ -53,8 +80,8 @@
                     </div>
                 @endif
 
-                <form action="{{ route('contact.store') }}" method="POST" class="space-y-6">
-                    @csrf
+                <form action="{{ $formAction }}" method="POST" class="space-y-6">
+                    @unless ($isStatic) @csrf @endunless
                     <div class="grid md:grid-cols-2 gap-6">
                         <div>
                             <label for="first_name" class="block text-[#1a3c2a] font-semibold mb-2">First Name</label>
@@ -92,6 +119,7 @@
                     </button>
                 </form>
             </div>
+            @endif
         </div>
     </div>
 </section>
