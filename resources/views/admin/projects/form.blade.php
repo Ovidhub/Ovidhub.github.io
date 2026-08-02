@@ -70,10 +70,60 @@
             <input type="file" name="image" accept="image/*" class="{{ $input }}">
         </div>
 
-        <label class="flex items-center gap-2">
-            <input type="checkbox" name="featured" value="1" @checked(old('featured', $project->featured)) class="rounded border-gray-300 text-[#1a3c2a] focus:ring-[#f5a623]">
-            <span class="font-medium text-gray-700">Show on homepage</span>
-        </label>
+        <div class="space-y-3 border-t border-gray-100 pt-5">
+            <label class="flex items-center gap-2">
+                <input type="checkbox" name="featured" value="1" @checked(old('featured', $project->featured)) class="rounded border-gray-300 text-[#1a3c2a] focus:ring-[#f5a623]">
+                <span class="font-medium text-gray-700">Show on homepage</span>
+            </label>
+
+            <label class="flex items-center gap-2">
+                <input type="checkbox" name="published" value="1" @checked(old('published', $project->exists ? $project->published : true)) class="rounded border-gray-300 text-[#1a3c2a] focus:ring-[#f5a623]">
+                <span class="font-medium text-gray-700">Published</span>
+                <span class="text-gray-400 text-sm">&mdash; unchecked hides it from the public site, listings and sitemap</span>
+            </label>
+
+            <label class="flex items-center gap-2">
+                <input type="checkbox" name="is_case_study" value="1" @checked(old('is_case_study', $project->is_case_study)) class="rounded border-gray-300 text-[#1a3c2a] focus:ring-[#f5a623]">
+                <span class="font-medium text-gray-700">Case study</span>
+                <span class="text-gray-400 text-sm">&mdash; featured above other work, uses the structured layout below</span>
+            </label>
+        </div>
+
+        <div class="border-t border-gray-100 pt-5 space-y-5">
+            <div>
+                <h2 class="font-bold text-[#1a3c2a]">Case study fields</h2>
+                <p class="text-sm text-gray-500 mt-1">Only rendered when &ldquo;Case study&rdquo; is ticked. Leave blank otherwise.</p>
+            </div>
+
+            <div>
+                <label class="block font-medium text-gray-700 mb-1.5">My Role</label>
+                <input type="text" name="role" value="{{ old('role', $project->role) }}" class="{{ $input }}" placeholder="CEO / CTO — led the full technical build">
+            </div>
+
+            <div>
+                <label class="block font-medium text-gray-700 mb-1.5">The Problem</label>
+                <textarea name="problem" rows="5" class="{{ $input }}" placeholder="Separate paragraphs with a blank line.">{{ old('problem', $project->problem) }}</textarea>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-5">
+                <div>
+                    <label class="block font-medium text-gray-700 mb-1.5">Status</label>
+                    <input type="text" name="status" value="{{ old('status', $project->status) }}" class="{{ $input }}" placeholder="In active development">
+                </div>
+                <div>
+                    <label class="block font-medium text-gray-700 mb-1.5">Status Detail</label>
+                    <input type="text" name="status_detail" value="{{ old('status_detail', $project->status_detail) }}" class="{{ $input }}" placeholder="Backend scaffold built; not yet live.">
+                </div>
+            </div>
+
+            <div>
+                <label class="block font-medium text-gray-700 mb-1.5">
+                    Tech Stack
+                    <span class="text-gray-400 text-sm">(one group per line &mdash; <code>Group: item, item</code>)</span>
+                </label>
+                <textarea name="stack" rows="4" class="{{ $input }} font-mono text-sm" placeholder="Backend: Laravel 11&#10;Dashboard: Next.js&#10;Customer app: React Native, Expo">{{ old('stack', collect($project->stack ?? [])->map(fn ($g) => trim(($g['group'] ?? '') . ': ' . implode(', ', $g['items'] ?? []), ': '))->implode("\n")) }}</textarea>
+            </div>
+        </div>
 
         <div class="flex gap-3 pt-2">
             <button type="submit" class="bg-[#1a3c2a] text-white px-6 py-2.5 rounded-lg font-semibold hover:bg-[#2d5a3d] transition-colors">Save</button>

@@ -32,11 +32,13 @@
 @section('content')
     @include('partials.home.hero')
     @include('partials.home.marquee')
-    @include('partials.home.services')
+    @include('partials.home.case-studies')
+    @include('partials.home.process')
+    <x-cta-band />
     @include('partials.home.about')
-    @include('partials.home.tools')
     @include('partials.home.projects')
-    @include('partials.home.blog')
+    @include('partials.home.tools')
     @include('partials.home.testimonials')
+    @include('partials.home.blog')
     @include('partials.home.contact')
 @endsection

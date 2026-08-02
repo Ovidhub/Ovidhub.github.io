@@ -10,7 +10,11 @@ class Project extends Model
 
     protected $casts = [
         'tags' => 'array',
+        'stack' => 'array',
+        'screenshots' => 'array',
         'featured' => 'boolean',
+        'is_case_study' => 'boolean',
+        'published' => 'boolean',
     ];
 
     public function getRouteKeyName(): string
@@ -21,5 +25,24 @@ class Project extends Model
     public function scopeOrdered($query)
     {
         return $query->orderBy('sort_order')->orderByDesc('id');
+    }
+
+    /**
+     * Public-facing scope. Every query that renders to visitors must apply this so
+     * scaffolded-but-incomplete case studies never leak. Admin queries omit it.
+     */
+    public function scopePublished($query)
+    {
+        return $query->where('published', true);
+    }
+
+    public function scopeCaseStudies($query)
+    {
+        return $query->where('is_case_study', true);
+    }
+
+    public function scopeNotCaseStudies($query)
+    {
+        return $query->where('is_case_study', false);
     }
 }

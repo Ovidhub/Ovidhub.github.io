@@ -22,7 +22,7 @@ class ProjectController extends Controller
     public function create()
     {
         return view('admin.projects.form', [
-            'project' => new Project(['color' => 'from-purple-500 to-pink-500', 'icon' => 'code', 'featured' => true]),
+            'project' => new Project(['color' => 'from-purple-500 to-pink-500', 'icon' => 'code', 'featured' => true, 'published' => true]),
         ]);
     }
 
@@ -32,6 +32,9 @@ class ProjectController extends Controller
         $data['slug'] = $this->uniqueSlug($data['title']);
         $data['tags'] = $this->parseTags($request->input('tags'));
         $data['featured'] = $request->boolean('featured');
+        $data['is_case_study'] = $request->boolean('is_case_study');
+        $data['published'] = $request->boolean('published');
+        $data['stack'] = $this->parseStack($request->input('stack'));
         $data['image'] = $this->storeUpload($request, 'image', 'projects');
 
         Project::create($data);
@@ -50,6 +53,9 @@ class ProjectController extends Controller
         $data['slug'] = $this->uniqueSlug($data['title'], $project->id);
         $data['tags'] = $this->parseTags($request->input('tags'));
         $data['featured'] = $request->boolean('featured');
+        $data['is_case_study'] = $request->boolean('is_case_study');
+        $data['published'] = $request->boolean('published');
+        $data['stack'] = $this->parseStack($request->input('stack'));
         $data['image'] = $this->storeUpload($request, 'image', 'projects', $project->image);
 
         $project->update($data);
@@ -71,6 +77,11 @@ class ProjectController extends Controller
             'title' => ['required', 'string', 'max:150'],
             'description' => ['required', 'string', 'max:500'],
             'body' => ['nullable', 'string'],
+            'role' => ['nullable', 'string', 'max:150'],
+            'problem' => ['nullable', 'string'],
+            'status' => ['nullable', 'string', 'max:100'],
+            'status_detail' => ['nullable', 'string', 'max:500'],
+            'stack' => ['nullable', 'string', 'max:2000'],
             'icon' => ['required', 'string', 'max:50'],
             'color' => ['required', 'string', 'max:100'],
             'link' => ['nullable', 'string', 'max:255'],
@@ -78,6 +89,34 @@ class ProjectController extends Controller
             'image' => ['nullable', 'image', 'max:4096'],
             'sort_order' => ['nullable', 'integer'],
         ]);
+    }
+
+    /**
+     * Parse the grouped tech stack from one "Group: item, item" line per group.
+     * Lines without a colon are kept as an unlabelled group.
+     */
+    private function parseStack(?string $stack): array
+    {
+        return collect(preg_split('/\r?\n/', (string) $stack))
+            ->map(fn ($line) => trim($line))
+            ->filter()
+            ->map(function ($line) {
+                [$group, $items] = str_contains($line, ':')
+                    ? array_map('trim', explode(':', $line, 2))
+                    : ['', $line];
+
+                return [
+                    'group' => $group,
+                    'items' => collect(explode(',', $items))
+                        ->map(fn ($i) => trim($i))
+                        ->filter()
+                        ->values()
+                        ->all(),
+                ];
+            })
+            ->filter(fn ($group) => $group['items'] !== [])
+            ->values()
+            ->all();
     }
 
     private function parseTags(?string $tags): array

@@ -26,13 +26,20 @@
                 <x-icon name="chevron-right" class="w-4 h-4" />
                 <span class="text-gray-300">{{ $project->title }}</span>
             </nav>
-            <h1 class="text-4xl md:text-5xl font-bold text-white">{{ $project->title }}</h1>
+
+            @if ($project->is_case_study)
+                <span class="text-[#f5a623] font-semibold text-sm uppercase tracking-wider">&mdash; Case Study</span>
+            @endif
+
+            <h1 class="text-4xl md:text-5xl font-bold text-white mt-2">{{ $project->title }}</h1>
             <p class="text-gray-300 mt-4 text-lg max-w-2xl">{{ $project->description }}</p>
+
             <div class="flex flex-wrap gap-2 mt-6">
                 @foreach ($project->tags ?? [] as $tag)
                     <span class="bg-white/10 text-white px-3 py-1 rounded-full text-xs font-medium">{{ $tag }}</span>
                 @endforeach
             </div>
+
             <div class="flex flex-wrap gap-4 mt-8">
                 @if ($project->link && $project->link !== '#')
                     <a href="{{ $project->link }}" target="_blank" rel="noopener" class="bg-[#f5a623] text-[#1a3c2a] px-6 py-3 rounded-full font-semibold flex items-center gap-2 hover:brightness-95 transition">Visit Live Site <x-icon name="external-link" class="w-4 h-4" /></a>
@@ -52,19 +59,134 @@
         </div>
     @endif
 
-    <article class="py-16 px-4 bg-gray-50">
-        <div class="max-w-3xl mx-auto prose prose-lg">
-            @forelse (preg_split('/\n\n+/', (string) $project->body) as $paragraph)
-                @if (trim($paragraph) !== '')
-                    <p class="text-gray-700 leading-relaxed mb-6">{{ $paragraph }}</p>
+    @if ($project->is_case_study)
+        {{-- Structured case-study layout --}}
+        <div class="py-16 px-4 bg-gray-50">
+            <div class="max-w-3xl mx-auto space-y-14">
+
+                {{-- At a glance --}}
+                <div class="grid sm:grid-cols-2 gap-6">
+                    @if ($project->role)
+                        <div class="bg-white rounded-2xl border border-gray-200 p-6">
+                            <h2 class="text-xs font-semibold uppercase tracking-wider text-gray-400">My role</h2>
+                            <p class="text-[#1a3c2a] font-semibold mt-2 text-lg">{{ $project->role }}</p>
+                        </div>
+                    @endif
+
+                    @if ($project->status)
+                        <div class="bg-white rounded-2xl border border-gray-200 p-6">
+                            <h2 class="text-xs font-semibold uppercase tracking-wider text-gray-400">Status</h2>
+                            <p class="text-[#1a3c2a] font-semibold mt-2 text-lg flex items-center gap-2">
+                                <span class="w-2 h-2 rounded-full bg-[#f5a623]"></span>
+                                {{ $project->status }}
+                            </p>
+                            @if ($project->status_detail)
+                                <p class="text-gray-600 text-sm mt-2 leading-relaxed">{{ $project->status_detail }}</p>
+                            @endif
+                        </div>
+                    @endif
+                </div>
+
+                {{-- The problem --}}
+                @if ($project->problem)
+                    <section>
+                        <h2 class="text-2xl font-bold text-[#1a3c2a]">The problem</h2>
+                        <div class="mt-4 space-y-5">
+                            @foreach (preg_split('/\n\n+/', (string) $project->problem) as $paragraph)
+                                @if (trim($paragraph) !== '')
+                                    <p class="text-gray-700 leading-relaxed text-lg">{{ $paragraph }}</p>
+                                @endif
+                            @endforeach
+                        </div>
+                    </section>
                 @endif
-            @empty
-            @endforelse
+
+                {{-- Stack --}}
+                @if (filled($project->stack))
+                    <section>
+                        <h2 class="text-2xl font-bold text-[#1a3c2a]">Tech stack</h2>
+                        <dl class="mt-6 divide-y divide-gray-200 border-t border-b border-gray-200">
+                            @foreach ($project->stack as $group)
+                                <div class="py-4 grid sm:grid-cols-[10rem_1fr] gap-2">
+                                    <dt class="text-gray-500 font-medium">{{ $group['group'] ?? '' }}</dt>
+                                    <dd class="flex flex-wrap gap-2">
+                                        @foreach ($group['items'] ?? [] as $item)
+                                            <span class="bg-[#1a3c2a]/5 text-[#1a3c2a] px-3 py-1 rounded-lg text-sm font-medium">{{ $item }}</span>
+                                        @endforeach
+                                    </dd>
+                                </div>
+                            @endforeach
+                        </dl>
+                    </section>
+                @endif
+
+                {{-- Extra narrative, if any --}}
+                @if (filled($project->body))
+                    <section>
+                        <h2 class="text-2xl font-bold text-[#1a3c2a]">How it's built</h2>
+                        <div class="mt-4 space-y-5">
+                            @foreach (preg_split('/\n\n+/', (string) $project->body) as $paragraph)
+                                @if (trim($paragraph) !== '')
+                                    <p class="text-gray-700 leading-relaxed text-lg">{{ $paragraph }}</p>
+                                @endif
+                            @endforeach
+                        </div>
+                    </section>
+                @endif
+
+                {{-- Screenshots / demo --}}
+                <section>
+                    <h2 class="text-2xl font-bold text-[#1a3c2a]">Screenshots &amp; demo</h2>
+                    @if (filled($project->screenshots))
+                        <div class="mt-6 grid sm:grid-cols-2 gap-6">
+                            @foreach ($project->screenshots as $shot)
+                                <figure>
+                                    <img src="{{ $shot['path'] }}" alt="{{ $shot['caption'] ?? $project->title }}" class="w-full rounded-xl border border-gray-200 shadow-sm" loading="lazy">
+                                    @if (! empty($shot['caption']))
+                                        <figcaption class="text-sm text-gray-500 mt-2">{{ $shot['caption'] }}</figcaption>
+                                    @endif
+                                </figure>
+                            @endforeach
+                        </div>
+                    @else
+                        {{-- CSS-only placeholder frames: no network cost, and they read as
+                             deliberate rather than broken while the product is mid-build. --}}
+                        <div class="mt-6 grid sm:grid-cols-2 gap-6">
+                            @foreach (['Dashboard', 'Mobile app'] as $label)
+                                <div class="aspect-[4/3] rounded-xl border-2 border-dashed border-gray-300 bg-white/60 flex flex-col items-center justify-center text-center px-6">
+                                    <x-icon name="layout" class="w-8 h-8 text-gray-300" />
+                                    <p class="text-gray-400 font-medium mt-3">{{ $label }}</p>
+                                    <p class="text-gray-400 text-sm mt-1">Screens coming as the build progresses</p>
+                                </div>
+                            @endforeach
+                        </div>
+                        <p class="text-sm text-gray-500 mt-4">
+                            Happy to walk through the current build live on a call.
+                        </p>
+                    @endif
+                </section>
+            </div>
         </div>
-    </article>
+
+        <x-cta-band
+            heading="Want something like this built?"
+            subheading="Tell me what you're building and I'll tell you how I'd approach it — architecture, stack and a realistic timeline." />
+    @else
+        {{-- Standard project narrative --}}
+        <article class="py-16 px-4 bg-gray-50">
+            <div class="max-w-3xl mx-auto prose prose-lg">
+                @forelse (preg_split('/\n\n+/', (string) $project->body) as $paragraph)
+                    @if (trim($paragraph) !== '')
+                        <p class="text-gray-700 leading-relaxed mb-6">{{ $paragraph }}</p>
+                    @endif
+                @empty
+                @endforelse
+            </div>
+        </article>
+    @endif
 
     @if ($related->isNotEmpty())
-        <section class="pb-20 px-4 bg-gray-50">
+        <section class="py-20 px-4 bg-gray-50">
             <div class="max-w-6xl mx-auto">
                 <h2 class="text-2xl font-bold text-[#1a3c2a] mb-8">More Projects</h2>
                 <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">

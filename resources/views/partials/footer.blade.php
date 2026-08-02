@@ -4,19 +4,19 @@
     $footerSections = [
         'Quick Links' => [
             ['name' => 'Home', 'href' => $home . '#home'],
-            ['name' => 'Services', 'href' => $home . '#services'],
+            ['name' => 'Case Studies', 'href' => $home . '#case-studies'],
+            ['name' => 'How I Work', 'href' => $home . '#process'],
             ['name' => 'About', 'href' => $home . '#about'],
-            ['name' => 'Projects', 'href' => route('projects.index')],
         ],
-        'Services' => [
-            ['name' => 'Web Development', 'href' => $home . '#services'],
-            ['name' => 'Mobile Apps', 'href' => $home . '#services'],
-            ['name' => 'UI/UX Design', 'href' => $home . '#services'],
-            ['name' => 'API Development', 'href' => $home . '#services'],
+        'What I Build' => [
+            ['name' => 'Marketplace platforms', 'href' => $home . '#case-studies'],
+            ['name' => 'Fintech platforms', 'href' => $home . '#case-studies'],
+            ['name' => 'Blockchain products', 'href' => $home . '#case-studies'],
+            ['name' => 'APIs & dashboards', 'href' => route('projects.index')],
         ],
         'Resources' => [
             ['name' => 'Blog', 'href' => route('blog.index')],
-            ['name' => 'Case Studies', 'href' => route('projects.index')],
+            ['name' => 'All work', 'href' => route('projects.index')],
             ['name' => 'Contact', 'href' => $home . '#contact'],
         ],
     ];

@@ -16,7 +16,7 @@ class SitemapController extends Controller
             ['loc' => route('blog.index'), 'priority' => '0.8', 'changefreq' => 'weekly'],
         ];
 
-        foreach (Project::ordered()->get() as $project) {
+        foreach (Project::published()->ordered()->get() as $project) {
             $urls[] = [
                 'loc' => route('projects.show', $project),
                 'lastmod' => $project->updated_at?->toAtomString(),

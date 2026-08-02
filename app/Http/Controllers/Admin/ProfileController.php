@@ -26,6 +26,9 @@ class ProfileController extends Controller
         $data = $request->validate([
             'name' => ['required', 'string', 'max:150'],
             'title' => ['required', 'string', 'max:150'],
+            'positioning' => ['nullable', 'string', 'max:200'],
+            'cta_label' => ['nullable', 'string', 'max:100'],
+            'cta_url' => ['nullable', 'string', 'max:255'],
             'location' => ['nullable', 'string', 'max:150'],
             'tagline' => ['nullable', 'string', 'max:150'],
             'hero_intro' => ['nullable', 'string', 'max:1000'],

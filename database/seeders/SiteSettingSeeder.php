@@ -11,11 +11,16 @@ class SiteSettingSeeder extends Seeder
     {
         SiteSetting::updateOrCreate(['id' => 1], [
             'name' => 'Daniel Efegoma',
-            'title' => 'Full-Stack Web Developer',
+            'title' => 'Platform Engineer',
+            'positioning' => 'I build marketplace, fintech, and blockchain platforms.',
+            // Leave cta_url empty to use the prefilled mailto fallback on the
+            // SiteSetting model. Paste a booking URL here (or in /admin) to switch.
+            'cta_label' => 'Book a project scoping call',
+            'cta_url' => null,
             'location' => 'Nigeria',
-            'tagline' => 'Full-Stack Developer',
-            'hero_intro' => "I'm a full-stack web developer based in Nigeria, helping businesses and startups build fast, secure and SEO-friendly websites and web applications that rank on Google and turn visitors into customers.",
-            'about_bio' => "I'm Daniel Efegoma, a passionate full-stack web developer based in Nigeria with a strong focus on building modern, high-performing websites and web applications. I work with technologies like React, Next.js, Laravel and Node.js to deliver fast, secure and SEO-friendly digital products. From e-commerce stores to custom web apps and APIs, I help businesses and startups across Nigeria and beyond turn ideas into reliable software that drives real, measurable results.",
+            'tagline' => 'Platform Engineer',
+            'hero_intro' => 'Multi-surface products — API, dashboard and mobile app — designed, built and shipped end to end. Founders and funded teams bring me in when the thing they need is a platform, not a website.',
+            'about_bio' => "I'm Daniel Efegoma, a platform engineer based in Nigeria. I build the kind of software that has moving parts: marketplaces with two sides to balance, fintech systems where the rules have to be enforced rather than trusted, and blockchain products where key management is the hard problem.\n\nThat usually means more than one surface — a Laravel or FastAPI backend, a web dashboard in Next.js, and a React Native app — designed as one system rather than three disconnected projects. I've taken products through this end to end, including as technical founder, so I think about architecture, delivery and the trade-offs in between.",
             'hero_image' => '/images/daniel-hero.png',
             'about_image' => '/images/daniel-about.png',
             'cv_path' => null,
@@ -32,9 +37,9 @@ class SiteSettingSeeder extends Seeder
                 ['platform' => 'Twitter', 'url' => 'https://twitter.com/'],
                 ['platform' => 'WhatsApp', 'url' => 'https://wa.me/'],
             ],
-            'meta_title' => 'Daniel Efegoma — Full-Stack Web Developer in Nigeria',
-            'meta_description' => 'Daniel Efegoma is a full-stack web developer in Nigeria building fast, SEO-friendly websites, web apps and APIs with React, Laravel and Node.js. Let\'s work together.',
-            'meta_keywords' => 'web developer Nigeria, full-stack developer Nigeria, hire web developer Nigeria, React developer, Laravel developer, Node.js developer, freelance web developer, Daniel Efegoma, website developer, web app developer Nigeria',
+            'meta_title' => 'Daniel Efegoma — I build marketplace, fintech and blockchain platforms',
+            'meta_description' => 'Platform engineer building marketplace, fintech and blockchain products end to end — Laravel and FastAPI backends, Next.js dashboards, React Native apps. Book a project scoping call.',
+            'meta_keywords' => 'marketplace platform developer, fintech developer, blockchain developer, Laravel developer, FastAPI developer, Next.js developer, React Native developer, MVP development, technical founder, Daniel Efegoma',
             'og_image' => '/images/daniel-about.png',
         ]);
     }

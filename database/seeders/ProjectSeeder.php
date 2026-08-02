@@ -11,9 +11,92 @@ class ProjectSeeder extends Seeder
     public function run(): void
     {
         // Live demo URLs ("link") and private-repo code links ("github") are left
-        // as '#' so the UI doesn't render dead links. Update them in the admin panel
-        // as projects are deployed or repositories are made public.
+        // as '#' so the UI doesn't render dead links.
+        //
+        // NOTE: this seeder runs on every container start on Render's free tier and
+        // uses updateOrCreate keyed on slug, so it OVERWRITES admin-panel edits.
+        // Fill in real case-study details HERE and commit them — not in /admin.
         $projects = [
+            /*
+            |------------------------------------------------------------------
+            | Case studies — the three flagship platforms (sort_order 0-2)
+            |------------------------------------------------------------------
+            */
+            [
+                'title' => 'FarmBux',
+                'is_case_study' => true,
+                'description' => 'A Nigerian farm-to-consumer agriculture marketplace connecting farms directly to the people buying from them, across web and mobile.',
+                'role' => 'CEO / CTO — led the full technical build',
+                'problem' => "Produce in Nigeria reaches consumers through a chain of intermediaries, and every layer adds cost and distance between the farm and the person eating the food. Neither side has visibility into the other.\n\nFarmBux collapses that chain into a single marketplace: farms list what they have, consumers order directly, and both sides transact in one system rather than through informal networks.",
+                'status' => 'In active development',
+                'status_detail' => 'Building across three surfaces — Laravel API, Next.js operations dashboard, and the React Native customer app.',
+                'stack' => [
+                    ['group' => 'Backend', 'items' => ['Laravel 11']],
+                    ['group' => 'Dashboard', 'items' => ['Next.js']],
+                    ['group' => 'Customer app', 'items' => ['React Native', 'Expo']],
+                ],
+                'tags' => ['Laravel 11', 'Next.js', 'React Native', 'Marketplace'],
+                'icon' => 'shopping-cart',
+                'color' => 'from-emerald-500 to-lime-600',
+                'image' => null,
+                'screenshots' => [],
+                'link' => '#',
+                'github' => '#',
+            ],
+            [
+                'title' => 'RiskLock AI',
+                'is_case_study' => true,
+                'description' => 'A fintech risk-enforcement platform that connects investors, traders and account managers through MT5 — and enforces risk rules automatically instead of relying on trust.',
+                'role' => 'Architect and lead developer',
+                'problem' => "When an investor funds a trader, the risk mandate is usually just an agreement — a maximum drawdown, a daily loss cap, a position limit written down somewhere. Nothing technically prevents a trader from breaching it, and the investor typically finds out after the damage is done.\n\nRiskLock AI turns those rules into enforcement. It connects investors, traders and account managers through MT5, monitors accounts against the configured limits — max drawdown, daily loss, position size — and automatically disables trading the moment a rule is breached.",
+                'status' => 'In active development',
+                'status_detail' => 'Backend scaffold built. The FastAPI service and MetaApi integration are in place; the platform is not yet live.',
+                'stack' => [
+                    ['group' => 'Backend', 'items' => ['Python', 'FastAPI']],
+                    ['group' => 'Data', 'items' => ['PostgreSQL']],
+                    ['group' => 'Integrations', 'items' => ['MetaApi', 'MT5']],
+                ],
+                'tags' => ['Python', 'FastAPI', 'PostgreSQL', 'Fintech'],
+                'icon' => 'bar-chart',
+                'color' => 'from-blue-600 to-indigo-700',
+                'image' => null,
+                'screenshots' => [],
+                'link' => '#',
+                'github' => '#',
+            ],
+            [
+                // HIDDEN until the details below are filled in. `published => false`
+                // keeps it out of the public site, the sitemap and every listing,
+                // while staying visible and editable in /admin.
+                //
+                // TO PUBLISH: replace every [FILL IN: ...] below, set the slug to
+                // match the real name, flip `published` to true, and commit.
+                'title' => '[FILL IN: wallet name]',
+                'slug' => 'web3-wallet',
+                'is_case_study' => true,
+                'published' => false,
+                'description' => 'A decentralized blockchain wallet with biometric authentication and MPC-based recovery.',
+                'role' => '[FILL IN: your role]',
+                'problem' => "Self-custody wallets put the entire burden of key management on the user. A seed phrase written on paper is the single point of failure: lose it and the funds are gone, expose it and they are stolen. That trade-off keeps most people away from self-custody entirely.\n\nThis wallet removes the seed phrase from the critical path — biometric authentication for day-to-day access, and MPC-based recovery so no single party ever holds a complete key.",
+                'status' => '[FILL IN: current status]',
+                'status_detail' => '[FILL IN: what is built so far, honestly]',
+                'stack' => [
+                    ['group' => '[FILL IN: group]', 'items' => ['[FILL IN: stack]']],
+                ],
+                'tags' => ['Blockchain', 'Web3', 'MPC'],
+                'icon' => 'database',
+                'color' => 'from-violet-600 to-fuchsia-600',
+                'image' => null,
+                'screenshots' => [],
+                'link' => '#',
+                'github' => '#',
+            ],
+
+            /*
+            |------------------------------------------------------------------
+            | Other work
+            |------------------------------------------------------------------
+            */
             [
                 'title' => 'REIGNITE — Sales Funnel Landing Page',
                 'description' => 'A high-converting, single-page book/course sales funnel — hero with a 3D book mockup, social proof, chapter previews, pricing tiers, a 60-day guarantee and a live countdown. Built and hosted right here on this site.',
@@ -94,11 +177,20 @@ class ProjectSeeder extends Seeder
         ];
 
         foreach ($projects as $i => $project) {
+            // An explicit slug wins, so a case study can keep a stable URL while its
+            // title is still a placeholder.
+            $slug = $project['slug'] ?? Str::slug($project['title']);
+
+            $defaults = [
+                'is_case_study' => false,
+                'published' => true,
+                'featured' => true,
+            ];
+
             Project::updateOrCreate(
-                ['slug' => Str::slug($project['title'])],
-                array_merge($project, [
-                    'slug' => Str::slug($project['title']),
-                    'featured' => true,
+                ['slug' => $slug],
+                array_merge($defaults, $project, [
+                    'slug' => $slug,
                     'sort_order' => $i,
                 ]),
             );

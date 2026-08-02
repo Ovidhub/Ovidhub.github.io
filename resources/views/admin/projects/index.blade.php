@@ -26,7 +26,17 @@
                 <tbody class="divide-y divide-gray-100">
                     @foreach ($projects as $project)
                         <tr class="hover:bg-gray-50">
-                            <td class="px-6 py-4 font-medium text-[#1a3c2a]">{{ $project->title }}</td>
+                            <td class="px-6 py-4 font-medium text-[#1a3c2a]">
+                                {{ $project->title }}
+                                <span class="inline-flex gap-1.5 ml-1 align-middle">
+                                    @if ($project->is_case_study)
+                                        <span class="bg-amber-100 text-amber-700 text-xs px-2 py-0.5 rounded-full">Case study</span>
+                                    @endif
+                                    @unless ($project->published)
+                                        <span class="bg-red-100 text-red-700 text-xs px-2 py-0.5 rounded-full">Hidden</span>
+                                    @endunless
+                                </span>
+                            </td>
                             <td class="px-6 py-4 text-gray-500 hidden md:table-cell">{{ implode(', ', $project->tags ?? []) }}</td>
                             <td class="px-6 py-4">
                                 @if ($project->featured)
@@ -37,7 +47,9 @@
                             </td>
                             <td class="px-6 py-4">
                                 <div class="flex items-center justify-end gap-3">
-                                    <a href="{{ route('projects.show', $project) }}" target="_blank" class="text-gray-400 hover:text-[#f5a623]" title="View"><x-icon name="external-link" class="w-4 h-4" /></a>
+                                    @if ($project->published)
+                                        <a href="{{ route('projects.show', $project) }}" target="_blank" class="text-gray-400 hover:text-[#f5a623]" title="View"><x-icon name="external-link" class="w-4 h-4" /></a>
+                                    @endif
                                     <a href="{{ route('admin.projects.edit', $project) }}" class="text-[#1a3c2a] font-semibold hover:text-[#f5a623]">Edit</a>
                                     <form action="{{ route('admin.projects.destroy', $project) }}" method="POST" onsubmit="return confirm('Delete this project?')">
                                         @csrf @method('DELETE')

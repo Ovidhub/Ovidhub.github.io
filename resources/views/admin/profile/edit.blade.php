@@ -31,8 +31,29 @@
                 </div>
             </div>
             <div>
+                <label class="block font-medium text-gray-700 mb-1.5">
+                    Positioning Line
+                    <span class="text-gray-400 text-sm">(the homepage headline)</span>
+                </label>
+                <input type="text" name="positioning" value="{{ old('positioning', $settings->positioning) }}" class="{{ $input }}" placeholder="I build marketplace, fintech, and blockchain platforms.">
+                <p class="text-sm text-gray-500 mt-1">The words &ldquo;marketplace&rdquo;, &ldquo;fintech&rdquo; and &ldquo;blockchain&rdquo; are highlighted automatically.</p>
+            </div>
+
+            <div>
                 <label class="block font-medium text-gray-700 mb-1.5">Hero Intro</label>
                 <textarea name="hero_intro" rows="2" class="{{ $input }}">{{ old('hero_intro', $settings->hero_intro) }}</textarea>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-5 border-t border-gray-100 pt-5">
+                <div>
+                    <label class="block font-medium text-gray-700 mb-1.5">CTA Button Label</label>
+                    <input type="text" name="cta_label" value="{{ old('cta_label', $settings->cta_label) }}" class="{{ $input }}" placeholder="Book a project scoping call">
+                </div>
+                <div>
+                    <label class="block font-medium text-gray-700 mb-1.5">CTA Link</label>
+                    <input type="text" name="cta_url" value="{{ old('cta_url', $settings->cta_url) }}" class="{{ $input }}" placeholder="https://cal.com/your-handle">
+                    <p class="text-sm text-gray-500 mt-1">Leave blank to use a prefilled email to {{ $settings->email }}.</p>
+                </div>
             </div>
             <div>
                 <label class="block font-medium text-gray-700 mb-1.5">About Bio</label>

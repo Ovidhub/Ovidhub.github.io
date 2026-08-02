@@ -1,12 +1,11 @@
 @php
     $home = route('home');
     $navLinks = [
-        ['name' => 'Home', 'href' => $home . '#home'],
-        ['name' => 'Services', 'href' => $home . '#services'],
+        ['name' => 'Case Studies', 'href' => $home . '#case-studies'],
+        ['name' => 'How I Work', 'href' => $home . '#process'],
         ['name' => 'About', 'href' => $home . '#about'],
-        ['name' => 'Projects', 'href' => route('projects.index')],
+        ['name' => 'Work', 'href' => route('projects.index')],
         ['name' => 'Blog', 'href' => route('blog.index')],
-        ['name' => 'Testimonials', 'href' => $home . '#testimonials'],
     ];
 @endphp
 
@@ -26,7 +25,7 @@
         </div>
 
         <div class="hidden md:flex items-center gap-4">
-            <a href="{{ $home }}#contact" class="bg-white text-[#1a3c2a] px-6 py-2 rounded-full font-semibold text-sm hover:bg-[#f5a623] transition-colors">Contact Me</a>
+            <a href="{{ $settings->cta_href }}" class="bg-white text-[#1a3c2a] px-6 py-2 rounded-full font-semibold text-sm hover:bg-[#f5a623] transition-colors whitespace-nowrap">Book a Call</a>
         </div>
 
         <button class="md:hidden text-white" @click="open = !open" aria-label="Toggle menu">
@@ -40,7 +39,7 @@
             @foreach ($navLinks as $link)
                 <a href="{{ $link['href'] }}" @click="open = false" class="text-gray-300 hover:text-[#f5a623] transition-colors text-lg font-medium">{{ $link['name'] }}</a>
             @endforeach
-            <a href="{{ $home }}#contact" @click="open = false" class="bg-white text-[#1a3c2a] px-6 py-3 rounded-full font-semibold text-center hover:bg-[#f5a623] transition-colors">Contact Me</a>
+            <a href="{{ $settings->cta_href }}" @click="open = false" class="bg-white text-[#1a3c2a] px-6 py-3 rounded-full font-semibold text-center hover:bg-[#f5a623] transition-colors">Book a Call</a>
         </div>
     </div>
 </nav>
