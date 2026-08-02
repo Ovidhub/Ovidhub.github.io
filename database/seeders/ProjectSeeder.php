@@ -65,31 +65,31 @@ class ProjectSeeder extends Seeder
                 'github' => '#',
             ],
             [
-                // HIDDEN until the details below are filled in. `published => false`
-                // keeps it out of the public site, the sitemap and every listing,
-                // while staying visible and editable in /admin.
-                //
-                // TO PUBLISH: replace every [FILL IN: ...] below, set the slug to
-                // match the real name, flip `published` to true, and commit.
-                'title' => '[FILL IN: wallet name]',
-                'slug' => 'web3-wallet',
+                // Details taken from the Ovidhub/demo_wallet repo (private).
+                // NOTE: recovery is a standard BIP-39 12-word mnemonic — there is no
+                // MPC in the codebase. Do not re-add an MPC claim unless it ships.
+                'title' => 'Nexiae — Non-Custodial Crypto Wallet',
+                'slug' => 'nexiae-wallet',
                 'is_case_study' => true,
-                'published' => false,
-                'description' => 'A decentralized blockchain wallet with biometric authentication and MPC-based recovery.',
-                'role' => '[FILL IN: your role]',
-                'problem' => "Self-custody wallets put the entire burden of key management on the user. A seed phrase written on paper is the single point of failure: lose it and the funds are gone, expose it and they are stolen. That trade-off keeps most people away from self-custody entirely.\n\nThis wallet removes the seed phrase from the critical path — biometric authentication for day-to-day access, and MPC-based recovery so no single party ever holds a complete key.",
-                'status' => '[FILL IN: current status]',
-                'status_detail' => '[FILL IN: what is built so far, honestly]',
+                'description' => 'A non-custodial BNB Smart Chain wallet built as a working proof of concept — on-device key generation, biometric locking and real mainnet transactions behind deliberate safety ceilings.',
+                'role' => 'Sole developer — architecture, security model and UI',
+                'problem' => "Self-custody asks people to personally secure a private key, and most wallets hand that problem straight to the user: here is a seed phrase, do not lose it, do not show it to anyone. The security model is sound and the user experience is not, which is why most people still leave their assets on an exchange.\n\nNexiae is a proof of concept for the other side of that trade-off — keys generated and stored on the device, unlocked with the fingerprint or face scan people already use, and a send flow built so that the irreversible action is deliberately hard to take by accident. It runs against BNB Smart Chain mainnet with real funds, because a wallet that only works on a testnet proves very little.",
+                'status' => 'Live demo — proof of concept',
+                'status_detail' => 'Running on BNB Smart Chain mainnet with a 0.01 BNB send ceiling. Clickable web preview is live; Android APK ships via EAS. Built as a demonstrator, not a place to store funds.',
+                'body' => "Keys are generated on-device with ethers v6 (BIP-39 12-word mnemonic, BIP-44 derivation) seeded from the OS CSPRNG. The private key lives in expo-secure-store — iOS Keychain and Android Keystore-encrypted storage — is excluded from device backups, and is read only at the moment a transaction is signed. The mnemonic is shown exactly once at creation and never persisted.\n\nAccess is gated by Face ID or fingerprint through expo-local-authentication on device, WebAuthn (Windows Hello / Touch ID) on the web preview, with a PIN fallback where neither exists. While locked, the wallet UI is not mounted at all rather than merely hidden.\n\nBecause mainnet transactions are irreversible, the send path is built around friction in the right places: address checksum validation, a mandatory review step showing the full recipient, gas estimate and total before anything is signed, and a hard ceiling on a single send. Signing is blocked outright in the browser build, since a browser cannot store a key securely — the hosted preview is read-only by design.\n\nOn top of that sits a bottom-tab dashboard with live USD portfolio valuation, tracked BEP-20 balances, a QR receive screen, local transaction history linked through to BscScan, and a PancakeSwap V2 swap flow including the approve-then-swap sequence.",
                 'stack' => [
-                    ['group' => '[FILL IN: group]', 'items' => ['[FILL IN: stack]']],
+                    ['group' => 'Mobile', 'items' => ['React Native', 'Expo', 'TypeScript']],
+                    ['group' => 'Blockchain', 'items' => ['ethers v6', 'BNB Smart Chain', 'PancakeSwap V2']],
+                    ['group' => 'Security', 'items' => ['expo-secure-store', 'Biometrics', 'WebAuthn']],
+                    ['group' => 'Delivery', 'items' => ['EAS Build', 'Vercel']],
                 ],
-                'tags' => ['Blockchain', 'Web3', 'MPC'],
-                'icon' => 'database',
+                'tags' => ['React Native', 'Expo', 'TypeScript', 'Web3'],
+                'icon' => 'smartphone',
                 'color' => 'from-violet-600 to-fuchsia-600',
                 'image' => null,
                 'screenshots' => [],
-                'link' => '#',
-                'github' => '#',
+                'link' => 'https://demo-wallet-eta.vercel.app',
+                'github' => '#', // private repo
             ],
 
             /*

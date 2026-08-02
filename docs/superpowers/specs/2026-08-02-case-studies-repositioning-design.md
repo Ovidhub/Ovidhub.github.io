@@ -18,7 +18,7 @@ Positioning line: **"I build marketplace, fintech, and blockchain platforms."**
 | Repositioning scope | Whole home page. Hero, meta and about rewritten; `services` leaves the home page; existing 7 projects demoted to "Other work" |
 | Content store | Extend the `projects` table — stays admin-editable, reuses existing routes/SEO/sitemap |
 | CTA target | `mailto:` fallback, stored as an editable setting so a calendar URL can replace it without a redeploy |
-| Incomplete case study | Scaffolded with `published = false` so it never renders publicly with placeholder text |
+| Incomplete case study | Scaffolded with `published = false` so it never renders publicly with placeholder text. Resolved for Nexiae — now published with real detail |
 | Pricing | Not stated anywhere. The CTA qualifies |
 
 ## Data layer
@@ -70,9 +70,16 @@ The existing seven shift to 3–9 and stay `false`.
    Stack: Python, FastAPI, PostgreSQL, MetaApi.
    Status: backend scaffold built, in development.
 
-3. **Web3 wallet** — decentralized wallet, biometric auth, MPC-based recovery.
-   `published => false`. Name, stack and status are literal `[FILL IN: …]` strings
-   in the seeder so they are greppable. **Not guessed.**
+3. **Nexiae** — non-custodial BNB Smart Chain wallet, built as a proof of concept.
+   Role: sole developer. Stack: React Native / Expo / TypeScript, ethers v6,
+   expo-secure-store, WebAuthn, EAS Build, Vercel.
+   Status: live demo on mainnet with a 0.01 BNB send ceiling.
+
+   Details were read from the private `Ovidhub/demo_wallet` repo rather than
+   supplied in the brief. **Correction on the way in:** the brief described
+   "MPC-based recovery", but the codebase contains no MPC — recovery is a standard
+   BIP-39 12-word mnemonic. The case study says mnemonic. Do not re-add an MPC
+   claim unless it actually ships.
 
 No outcome metrics, user counts, revenue figures or client names are written —
 none were supplied.
