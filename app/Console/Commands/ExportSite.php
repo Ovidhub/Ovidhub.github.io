@@ -8,6 +8,7 @@ use Illuminate\Console\Command;
 use Illuminate\Contracts\Http\Kernel as HttpKernel;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Str;
 
 class ExportSite extends Command
@@ -16,6 +17,13 @@ class ExportSite extends Command
                             {--output= : Override the output directory}';
 
     protected $description = 'Render the public site to static HTML for hosting on a CDN';
+
+    /**
+     * Routes are matched against a bare host so that an APP_URL carrying a
+     * subdirectory — GitHub Pages serves at /<repo>/ — still resolves. Generated
+     * links come from forceRootUrl() instead, which does honour the subpath.
+     */
+    private const ROUTING_HOST = 'http://export.local';
 
     public function handle(HttpKernel $kernel): int
     {
@@ -32,6 +40,13 @@ class ExportSite extends Command
 
         // Views branch on this to drop anything needing a live backend.
         config(['export.static' => true]);
+
+        // Every generated link, canonical and Open Graph URL hangs off this.
+        // The scheme must be forced too: requests are built against a plain http
+        // host for routing, and without this the output would downgrade every
+        // absolute URL to http:// even when the site is served over TLS.
+        URL::forceRootUrl(config('app.url'));
+        URL::forceScheme(parse_url(config('app.url'), PHP_URL_SCHEME) ?: 'https');
 
         $this->info('Exporting to ' . $output);
         $this->line('Base URL: ' . config('app.url'));
@@ -85,7 +100,7 @@ class ExportSite extends Command
 
     private function renderTo(HttpKernel $kernel, string $url, string $output): bool
     {
-        $request = Request::create(rtrim(config('app.url'), '/') . $url, 'GET');
+        $request = Request::create(self::ROUTING_HOST . $url, 'GET');
         $response = $kernel->handle($request);
         $status = $response->getStatusCode();
 
@@ -126,7 +141,7 @@ class ExportSite extends Command
 
     private function exportNotFoundPage(HttpKernel $kernel, string $output): void
     {
-        $request = Request::create(rtrim(config('app.url'), '/') . '/__not-found__', 'GET');
+        $request = Request::create(self::ROUTING_HOST . '/__not-found__', 'GET');
         $response = $kernel->handle($request);
 
         if ($response->getStatusCode() === 404) {

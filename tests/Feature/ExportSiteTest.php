@@ -95,6 +95,23 @@ class ExportSiteTest extends TestCase
         $this->assertStringContainsString('Start a conversation', $home);
     }
 
+    /**
+     * GitHub Pages serves a project repo from /<repo>/, so generated links must
+     * carry the subdirectory — and must not downgrade to http:// on the way.
+     */
+    public function test_it_honours_a_base_url_with_a_subdirectory(): void
+    {
+        config(['app.url' => 'https://ovidhub.github.io/portfolio']);
+
+        $this->artisan('site:export', ['--output' => $this->output])->assertSuccessful();
+
+        $home = File::get($this->output . '/index.html');
+
+        $this->assertStringContainsString('href="https://ovidhub.github.io/portfolio/build/', $home);
+        $this->assertStringContainsString('<link rel="canonical" href="https://ovidhub.github.io/portfolio"', $home);
+        $this->assertStringNotContainsString('http://ovidhub.github.io', $home);
+    }
+
     public function test_it_points_the_form_at_a_configured_endpoint(): void
     {
         config(['export.form_endpoint' => 'https://formspree.io/f/abc123']);
