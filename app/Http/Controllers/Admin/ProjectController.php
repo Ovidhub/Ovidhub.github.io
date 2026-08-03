@@ -35,6 +35,8 @@ class ProjectController extends Controller
         $data['is_case_study'] = $request->boolean('is_case_study');
         $data['published'] = $request->boolean('published');
         $data['stack'] = $this->parseStack($request->input('stack'));
+        $data['demo_links'] = $this->parseDemoLinks($request->input('demo_links'));
+        $data['demo_steps'] = $this->parseLines($request->input('demo_steps'));
         $data['image'] = $this->storeUpload($request, 'image', 'projects');
 
         Project::create($data);
@@ -56,6 +58,8 @@ class ProjectController extends Controller
         $data['is_case_study'] = $request->boolean('is_case_study');
         $data['published'] = $request->boolean('published');
         $data['stack'] = $this->parseStack($request->input('stack'));
+        $data['demo_links'] = $this->parseDemoLinks($request->input('demo_links'));
+        $data['demo_steps'] = $this->parseLines($request->input('demo_steps'));
         $data['image'] = $this->storeUpload($request, 'image', 'projects', $project->image);
 
         $project->update($data);
@@ -82,6 +86,8 @@ class ProjectController extends Controller
             'status' => ['nullable', 'string', 'max:100'],
             'status_detail' => ['nullable', 'string', 'max:500'],
             'stack' => ['nullable', 'string', 'max:2000'],
+            'demo_links' => ['nullable', 'string', 'max:2000'],
+            'demo_steps' => ['nullable', 'string', 'max:4000'],
             'icon' => ['required', 'string', 'max:50'],
             'color' => ['required', 'string', 'max:100'],
             'link' => ['nullable', 'string', 'max:255'],
@@ -115,6 +121,38 @@ class ProjectController extends Controller
                 ];
             })
             ->filter(fn ($group) => $group['items'] !== [])
+            ->values()
+            ->all();
+    }
+
+    /**
+     * One demo link per line: "platform | label | url | note". A blank url is
+     * kept so the row survives editing — the view filters those out.
+     */
+    private function parseDemoLinks(?string $links): array
+    {
+        return collect(preg_split('/\r?\n/', (string) $links))
+            ->map(fn ($line) => trim($line))
+            ->filter()
+            ->map(function ($line) {
+                $parts = array_map('trim', explode('|', $line));
+
+                return [
+                    'platform' => $parts[0] ?? 'web',
+                    'label' => $parts[1] ?? 'Open demo',
+                    'url' => $parts[2] ?? '',
+                    'note' => $parts[3] ?? '',
+                ];
+            })
+            ->values()
+            ->all();
+    }
+
+    private function parseLines(?string $value): array
+    {
+        return collect(preg_split('/\r?\n/', (string) $value))
+            ->map(fn ($line) => trim($line))
+            ->filter()
             ->values()
             ->all();
     }

@@ -12,6 +12,8 @@ class Project extends Model
         'tags' => 'array',
         'stack' => 'array',
         'screenshots' => 'array',
+        'demo_links' => 'array',
+        'demo_steps' => 'array',
         'featured' => 'boolean',
         'is_case_study' => 'boolean',
         'published' => 'boolean',

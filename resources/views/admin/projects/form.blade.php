@@ -123,6 +123,23 @@
                 </label>
                 <textarea name="stack" rows="4" class="{{ $input }} font-mono text-sm" placeholder="Backend: Laravel 11&#10;Dashboard: Next.js&#10;Customer app: React Native, Expo">{{ old('stack', collect($project->stack ?? [])->map(fn ($g) => trim(($g['group'] ?? '') . ': ' . implode(', ', $g['items'] ?? []), ': '))->implode("\n")) }}</textarea>
             </div>
+
+            <div>
+                <label class="block font-medium text-gray-700 mb-1.5">
+                    Demo Links
+                    <span class="text-gray-400 text-sm">(one per line &mdash; <code>platform | label | url | note</code>)</span>
+                </label>
+                <textarea name="demo_links" rows="4" class="{{ $input }} font-mono text-sm" placeholder="web | Open the web demo | https://... | No install needed&#10;android | Download for Android | https://expo.dev/... | Installable APK&#10;ios | Open on iPhone | https://... | Runs through Expo Go">{{ old('demo_links', collect($project->demo_links ?? [])->map(fn ($l) => implode(' | ', [$l['platform'] ?? '', $l['label'] ?? '', $l['url'] ?? '', $l['note'] ?? '']))->implode("\n")) }}</textarea>
+                <p class="text-sm text-gray-500 mt-1">Platform is one of <code>web</code>, <code>android</code>, <code>ios</code>. A row with an empty url is saved but not shown, so you can prepare it now and paste the URL later.</p>
+            </div>
+
+            <div>
+                <label class="block font-medium text-gray-700 mb-1.5">
+                    Demo Walkthrough
+                    <span class="text-gray-400 text-sm">(one step per line)</span>
+                </label>
+                <textarea name="demo_steps" rows="5" class="{{ $input }}" placeholder="Browse the store as a guest — no signup wall.&#10;Open a product to see the farm selling it.">{{ old('demo_steps', implode("\n", $project->demo_steps ?? [])) }}</textarea>
+            </div>
         </div>
 
         <div class="flex gap-3 pt-2">

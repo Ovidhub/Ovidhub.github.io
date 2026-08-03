@@ -95,6 +95,46 @@ class PublicPagesTest extends TestCase
         $response->assertSee('Screens coming as the build progresses');
     }
 
+    public function test_demo_block_shows_only_links_that_have_a_url(): void
+    {
+        Project::create([
+            'title' => 'Demo App',
+            'slug' => 'demo-app',
+            'description' => 'x',
+            'is_case_study' => true,
+            'demo_links' => [
+                ['platform' => 'web', 'label' => 'Open the web demo', 'url' => 'https://demo.example.com', 'note' => 'No install'],
+                ['platform' => 'android', 'label' => 'Download for Android', 'url' => '', 'note' => 'Not built yet'],
+            ],
+            'demo_steps' => ['Create a wallet', 'Reload to see the lock screen'],
+        ]);
+
+        $response = $this->get('/projects/demo-app');
+
+        $response->assertOk();
+        $response->assertSee('Try it yourself');
+        $response->assertSee('https://demo.example.com', false);
+        $response->assertSee('Reload to see the lock screen');
+        // An unbuilt download must never render as a dead button.
+        $response->assertDontSee('Download for Android');
+    }
+
+    public function test_demo_block_is_hidden_when_no_demo_exists(): void
+    {
+        Project::create([
+            'title' => 'No Demo',
+            'slug' => 'no-demo',
+            'description' => 'x',
+            'is_case_study' => true,
+            'demo_links' => [
+                ['platform' => 'web', 'label' => 'Open the web demo', 'url' => '', 'note' => ''],
+            ],
+            'demo_steps' => ['A step that has nothing to try'],
+        ]);
+
+        $this->get('/projects/no-demo')->assertOk()->assertDontSee('Try it yourself');
+    }
+
     public function test_unpublished_project_is_hidden_everywhere(): void
     {
         Project::create([

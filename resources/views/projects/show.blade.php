@@ -90,6 +90,8 @@
                     @endif
                 </div>
 
+                <x-demo-block :project="$project" />
+
                 {{-- The problem --}}
                 @if ($project->problem)
                     <section>

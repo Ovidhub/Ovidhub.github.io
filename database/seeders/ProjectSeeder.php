@@ -61,6 +61,37 @@ class ProjectSeeder extends Seeder
                         'caption' => 'Account. Orders, wishlist, wallet, and a device and session list so a customer can see where their account is signed in.',
                     ],
                 ],
+                // No demo is published yet, so the "Try it yourself" block stays
+                // hidden. Paste a URL into any entry below to switch it on.
+                //   Web: deploy the Expo web build + the Laravel API, as Nexiae does.
+                //   Android APK: npx eas-cli build -p android --profile preview
+                //   iOS: Expo Go link (free) or TestFlight (Apple Developer, $99/yr).
+                'demo_links' => [
+                    [
+                        'platform' => 'web',
+                        'label' => 'Open the web demo',
+                        'url' => '',
+                        'note' => 'Browse the store in a browser, no install needed.',
+                    ],
+                    [
+                        'platform' => 'android',
+                        'label' => 'Download for Android',
+                        'url' => '',
+                        'note' => 'Installable APK of the customer app.',
+                    ],
+                    [
+                        'platform' => 'ios',
+                        'label' => 'Open on iPhone',
+                        'url' => '',
+                        'note' => 'Runs through Expo Go — install Expo Go from the App Store, then open this link.',
+                    ],
+                ],
+                'demo_steps' => [
+                    'Browse the store as a guest — the catalogue is not behind a signup wall.',
+                    'Open any product. The price is per kg in Naira, stock is live, and the farm selling it is named and located.',
+                    'Add it to the cart. Delivery and the service fee are itemised up front rather than appearing at the last step.',
+                    'Open Account to see orders, the wallet, and a device and session list showing everywhere the account is signed in.',
+                ],
                 'link' => '#',
                 'github' => '#',
             ],
@@ -129,6 +160,38 @@ class ProjectSeeder extends Seeder
                         'path' => '/images/projects/nexiae/bscscan-swap.jpeg',
                         'caption' => 'The same swap confirmed on-chain. A wallet is only credible if its transactions are independently verifiable.',
                     ],
+                ],
+                // Entries with an empty url are filtered out of the view, so pasting
+                // a build URL below is all it takes to publish that download.
+                //   Android APK: npx eas-cli build -p android --profile preview
+                //   iOS: needs an Apple Developer account ($99/yr) for TestFlight,
+                //        or publish an Expo Go link, which is free on both platforms.
+                'demo_links' => [
+                    [
+                        'platform' => 'web',
+                        'label' => 'Open the web demo',
+                        'url' => 'https://demo-wallet-eta.vercel.app',
+                        'note' => 'Runs in the browser, no install. Signing is disabled here by design.',
+                    ],
+                    [
+                        'platform' => 'android',
+                        'label' => 'Download for Android',
+                        'url' => '',
+                        'note' => 'Installable APK — the full build, including signing and real transactions.',
+                    ],
+                    [
+                        'platform' => 'ios',
+                        'label' => 'Open on iPhone',
+                        'url' => '',
+                        'note' => 'Runs through Expo Go — install Expo Go from the App Store, then open this link.',
+                    ],
+                ],
+                'demo_steps' => [
+                    'Create a new wallet. The 12-word phrase appears exactly once and is never stored — this is a demo wallet, so write it down or discard it.',
+                    'Reload the page. The wallet locks and asks for Windows Hello or Touch ID before any balance is visible. While locked the UI is not mounted at all, not merely hidden.',
+                    'On the dashboard, refresh the balance — the USD valuation is live, over real on-chain balances.',
+                    'Open Receive. The QR code is generated on the device rather than fetched from a server.',
+                    'Try Send. The browser build refuses to sign, because a browser cannot store a key securely. That refusal is the point — real sends are native-only.',
                 ],
                 'link' => 'https://demo-wallet-eta.vercel.app',
                 'github' => '#', // private repo
