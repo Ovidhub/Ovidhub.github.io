@@ -87,7 +87,12 @@ class ProjectSeeder extends Seeder
                 'icon' => 'smartphone',
                 'color' => 'from-violet-600 to-fuchsia-600',
                 'image' => null,
-                'screenshots' => [],
+                'screenshots' => [
+                    [
+                        'path' => '/images/projects/nexiae-welcome.png',
+                        'caption' => 'Welcome screen on the hosted web preview. Signing is blocked in the browser by design — a browser cannot store a key securely, so real sends are native-only.',
+                    ],
+                ],
                 'link' => 'https://demo-wallet-eta.vercel.app',
                 'github' => '#', // private repo
             ],
