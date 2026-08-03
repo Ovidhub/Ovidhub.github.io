@@ -51,10 +51,13 @@
         </div>
     </section>
 
-    @if ($project->image)
+    {{-- Case studies skip the full-bleed cover: their image is a tall phone
+         screenshot that would dwarf the page, and it already appears in the
+         screenshots section below. --}}
+    @if ($project->image && ! $project->is_case_study)
         <div class="px-4 -mt-2 bg-gray-50">
             <div class="max-w-4xl mx-auto -translate-y-8">
-                <img src="{{ $project->image }}" alt="{{ $project->title }}" class="w-full rounded-2xl shadow-2xl" loading="lazy">
+                <img src="{{ asset($project->image) }}" alt="{{ $project->title }}" class="w-full rounded-2xl shadow-2xl" loading="lazy">
             </div>
         </div>
     @endif

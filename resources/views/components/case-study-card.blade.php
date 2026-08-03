@@ -42,11 +42,13 @@
             </a>
         </div>
 
-        {{-- Visual --}}
+        {{-- Visual. App screenshots are tall, so they sit contained on the brand
+             gradient like a device shot rather than being cropped to fill. --}}
         <a href="{{ route('projects.show', $project) }}"
-           class="bg-gradient-to-br {{ $project->color }} min-h-[13rem] flex items-center justify-center p-8 order-first md:order-last">
+           class="bg-gradient-to-br {{ $project->color }} min-h-[13rem] flex items-center justify-center p-6 md:p-8 order-first md:order-last overflow-hidden">
             @if ($project->image)
-                <img src="{{ $project->image }}" alt="{{ $project->title }}" class="w-full h-full object-cover rounded-lg" width="600" height="400" loading="lazy">
+                <img src="{{ asset($project->image) }}" alt="Screenshot of {{ $project->title }}"
+                     class="max-h-64 md:max-h-80 w-auto rounded-xl shadow-2xl ring-1 ring-black/10" loading="lazy">
             @else
                 <x-icon :name="$project->icon" class="w-16 h-16 text-white/90" />
             @endif

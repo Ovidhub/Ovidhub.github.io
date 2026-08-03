@@ -38,7 +38,7 @@ class ProjectSeeder extends Seeder
                 'tags' => ['Laravel 11', 'Next.js', 'React Native', 'Marketplace'],
                 'icon' => 'shopping-cart',
                 'color' => 'from-emerald-500 to-lime-600',
-                'image' => null,
+                'image' => '/images/projects/farmbux/home.jpeg',
                 'screenshots' => [
                     [
                         'path' => '/images/projects/farmbux/onboarding.jpeg',
@@ -107,7 +107,7 @@ class ProjectSeeder extends Seeder
                 'tags' => ['React Native', 'Expo', 'TypeScript', 'Web3'],
                 'icon' => 'smartphone',
                 'color' => 'from-violet-600 to-fuchsia-600',
-                'image' => null,
+                'image' => '/images/projects/nexiae/dashboard.jpeg',
                 'screenshots' => [
                     [
                         'path' => '/images/projects/nexiae/dashboard.jpeg',
