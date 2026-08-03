@@ -29,7 +29,7 @@ class ProjectSeeder extends Seeder
                 'role' => 'CEO / CTO — led the full technical build',
                 'problem' => "Produce in Nigeria reaches consumers through a chain of intermediaries, and every layer adds cost and distance between the farm and the person eating the food. Neither side has visibility into the other.\n\nFarmBux collapses that chain into a single marketplace: farms list what they have, consumers order directly, and both sides transact in one system rather than through informal networks.",
                 'status' => 'In active development',
-                'status_detail' => 'Building across three surfaces — Laravel API, Next.js operations dashboard, and the React Native customer app.',
+                'status_detail' => 'The React Native customer app runs end to end through browsing, product detail, cart and accounts. The Laravel API and Next.js operations dashboard are still in progress.',
                 'stack' => [
                     ['group' => 'Backend', 'items' => ['Laravel 11']],
                     ['group' => 'Dashboard', 'items' => ['Next.js']],
@@ -39,7 +39,28 @@ class ProjectSeeder extends Seeder
                 'icon' => 'shopping-cart',
                 'color' => 'from-emerald-500 to-lime-600',
                 'image' => null,
-                'screenshots' => [],
+                'screenshots' => [
+                    [
+                        'path' => '/images/projects/farmbux/onboarding.jpeg',
+                        'caption' => 'Onboarding. The proposition is the whole thesis — buy direct from verified farmers, no middlemen — with a guest browsing path so the store is never behind a signup wall.',
+                    ],
+                    [
+                        'path' => '/images/projects/farmbux/home.jpeg',
+                        'caption' => 'Storefront. Search, categories and best sellers, with a verified badge and the originating farm on every listing.',
+                    ],
+                    [
+                        'path' => '/images/projects/farmbux/product-detail.jpeg',
+                        'caption' => 'Product detail. Price per kg in Naira, live stock, and the selling farm named and located — Bello Green Fields, Asaba.',
+                    ],
+                    [
+                        'path' => '/images/projects/farmbux/cart.jpeg',
+                        'caption' => 'Cart. Delivery and service fees are itemised before checkout rather than surfacing at the last step.',
+                    ],
+                    [
+                        'path' => '/images/projects/farmbux/account.jpeg',
+                        'caption' => 'Account. Orders, wishlist, wallet, and a device and session list so a customer can see where their account is signed in.',
+                    ],
+                ],
                 'link' => '#',
                 'github' => '#',
             ],
@@ -89,8 +110,24 @@ class ProjectSeeder extends Seeder
                 'image' => null,
                 'screenshots' => [
                     [
-                        'path' => '/images/projects/nexiae-welcome.png',
-                        'caption' => 'Welcome screen on the hosted web preview. Signing is blocked in the browser by design — a browser cannot store a key securely, so real sends are native-only.',
+                        'path' => '/images/projects/nexiae/dashboard.jpeg',
+                        'caption' => 'Dashboard on the Android build. Live USD valuation over real BNB and BEP-20 balances, with the standing reminder that this build moves real funds.',
+                    ],
+                    [
+                        'path' => '/images/projects/nexiae/settings.jpeg',
+                        'caption' => 'Settings. The chain is hard-wired to mainnet rather than switchable, and the per-transaction ceiling is stated rather than buried.',
+                    ],
+                    [
+                        'path' => '/images/projects/nexiae/swap.jpeg',
+                        'caption' => 'Swap via PancakeSwap. Irreversibility and slippage are spelled out on the screen where the decision is actually made.',
+                    ],
+                    [
+                        'path' => '/images/projects/nexiae/history.jpeg',
+                        'caption' => 'History. Every transaction links out to BscScan, so nothing has to be taken on the app\'s word.',
+                    ],
+                    [
+                        'path' => '/images/projects/nexiae/bscscan-swap.jpeg',
+                        'caption' => 'The same swap confirmed on-chain. A wallet is only credible if its transactions are independently verifiable.',
                     ],
                 ],
                 'link' => 'https://demo-wallet-eta.vercel.app',

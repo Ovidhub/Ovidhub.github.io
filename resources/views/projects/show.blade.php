@@ -138,12 +138,12 @@
                 <section>
                     <h2 class="text-2xl font-bold text-[#1a3c2a]">Screenshots &amp; demo</h2>
                     @if (filled($project->screenshots))
-                        {{-- A lone screenshot keeps its own scale rather than being
-                             stretched across half the page; two or more tile. --}}
-                        <div class="mt-6 grid gap-8 {{ count($project->screenshots) > 1 ? 'sm:grid-cols-2' : '' }}">
+                        {{-- Phone screenshots are tall, so they tile narrow and keep
+                             their natural aspect. A lone one isn't stretched wide. --}}
+                        <div class="mt-6 grid gap-x-6 gap-y-10 {{ count($project->screenshots) > 1 ? 'grid-cols-2 lg:grid-cols-3' : 'max-w-xs' }}">
                             @foreach ($project->screenshots as $shot)
-                                <figure class="{{ count($project->screenshots) > 1 ? '' : 'max-w-sm' }}">
-                                    <img src="{{ asset($shot['path']) }}" alt="{{ $shot['caption'] ?? $project->title }}" class="w-full max-h-[34rem] object-contain rounded-xl border border-gray-200 shadow-sm bg-gray-100" loading="lazy">
+                                <figure>
+                                    <img src="{{ asset($shot['path']) }}" alt="{{ $shot['caption'] ?? $project->title }}" class="w-full rounded-xl border border-gray-200 shadow-sm" loading="lazy">
                                     @if (! empty($shot['caption']))
                                         <figcaption class="text-sm text-gray-500 mt-3 leading-relaxed">{{ $shot['caption'] }}</figcaption>
                                     @endif
