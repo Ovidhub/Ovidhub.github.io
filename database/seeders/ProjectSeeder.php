@@ -76,8 +76,8 @@ class ProjectSeeder extends Seeder
                     [
                         'platform' => 'android',
                         'label' => 'Download for Android',
-                        'url' => '',
-                        'note' => 'Installable APK of the customer app.',
+                        'url' => 'https://expo.dev/artifacts/eas/j8oYSF-q0F-KQHigYMLSKbK3GAAZMYFP2bjhm6bF7ho.apk',
+                        'note' => 'Installable APK, 100 MB. Runs against the live FarmBux API, so the catalogue and prices are real.',
                     ],
                     [
                         'platform' => 'ios',
@@ -176,8 +176,8 @@ class ProjectSeeder extends Seeder
                     [
                         'platform' => 'android',
                         'label' => 'Download for Android',
-                        'url' => '',
-                        'note' => 'Installable APK — the full build, including signing and real transactions.',
+                        'url' => 'https://expo.dev/artifacts/eas/Z5rwHwUAe-xTUIoQZpv9anVZ2QoVFOEmp4eaFYBEfYw.apk',
+                        'note' => 'Installable APK, 35 MB — the full build, including signing. It runs on BNB mainnet and moves real funds, capped at 0.01 BNB per send.',
                     ],
                     [
                         'platform' => 'ios',
@@ -188,10 +188,11 @@ class ProjectSeeder extends Seeder
                 ],
                 'demo_steps' => [
                     'Create a new wallet. The 12-word phrase appears exactly once and is never stored — this is a demo wallet, so write it down or discard it.',
-                    'Reload the page. The wallet locks and asks for Windows Hello or Touch ID before any balance is visible. While locked the UI is not mounted at all, not merely hidden.',
+                    'Close and reopen it. The wallet locks behind a fingerprint or face scan on Android, Windows Hello or Touch ID in the browser. While locked the UI is not mounted at all, not merely hidden.',
                     'On the dashboard, refresh the balance — the USD valuation is live, over real on-chain balances.',
                     'Open Receive. The QR code is generated on the device rather than fetched from a server.',
-                    'Try Send. The browser build refuses to sign, because a browser cannot store a key securely. That refusal is the point — real sends are native-only.',
+                    'Open History and follow any transaction out to BscScan — the app never asks you to take its word for a balance.',
+                    'In the browser demo, try Send: it refuses to sign, because a browser cannot store a key securely. Sending works only in the Android build.',
                 ],
                 'link' => 'https://demo-wallet-eta.vercel.app',
                 'github' => '#', // private repo
