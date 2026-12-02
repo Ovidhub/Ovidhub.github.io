@@ -1,5 +1,5 @@
 @php
-    $items = ['React Development', 'Node.js Backend', 'UI/UX Design', 'Full-Stack Apps', 'E-Commerce', 'API Development', 'Responsive Design'];
+    $items = ['React + TypeScript', 'iOS & Android Builds', 'Capacitor', 'React Native', 'App Store + Play Submission', 'Mobile Audio & Video', 'Node.js Backend', 'UI/UX Design', 'Full-Stack Apps', 'E-Commerce', 'API Development', 'Responsive Design'];
 @endphp
 
 <div class="bg-[#f5a623] py-4 overflow-hidden">

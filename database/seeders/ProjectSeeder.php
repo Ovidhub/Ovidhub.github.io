@@ -197,12 +197,94 @@ class ProjectSeeder extends Seeder
                 'link' => 'https://demo-wallet-eta.vercel.app',
                 'github' => '#', // private repo
             ],
+            [
+                'title' => 'Hotel Benizia — Booking Platform',
+                'slug' => 'hotel-benizia',
+                'is_case_study' => true,
+                'description' => 'A direct-booking platform for a luxury hotel and serviced-apartment brand in Asaba — two inventories on one availability engine, and a reservation reference behind every request.',
+                'role' => 'Built end to end — design, build and deployment',
+                'problem' => "Hotel Benizia sells two kinds of inventory: five room categories and a separate line of serviced apartments. A guest needs one place to see what a stay actually costs before they commit to it — the room's per-night rate, who it sleeps, how large it is — and then a breakdown of what they pay now versus at check-in, because a deposit-and-balance split is how the property operates.\n\nThe other half is trust. A reservation has to stop being a chat message somewhere. It needs a reference number, the exact nights, the total, the commitment fee already paid, the balance still owed and a named payment method — one screen the guest reads and the front desk reconciles against.",
+                'status' => 'Live',
+                'status_detail' => 'Rooms from ₦35,000/night, serviced apartments from ₦100,000/night. A booking submits as a request with an HB- reference; the reservations desk then confirms availability, payment and check-in details.',
+                'body' => "Rooms and apartments are modelled as one availability system with two presentations. Rooms carry a category (Comfort, Premium, Signature, Executive Suite, Signature Suite), occupancy, bathroom count and floor area, and every rate line states what is bundled — breakfast, pool access, gym — so the comparison between ₦35,000 and ₦185,000 is legible rather than aspirational. Apartments are named products with an availability badge, because a two-bedroom stay for a family is sold on a different logic to a deluxe room for one night.\n\nThe price a guest sees is arithmetic they can check: per-night rate × nights gives the total stay, then the deposit is a fixed share of it — ₦84,000 committed against a ₦210,000 six-night stay, ₦126,000 settled at check-in. Payment is by the hotel's own bank transfer rather than a gateway, so the confirmation doubles as the instruction sheet, and the same figures appear on the confirmation page that the reservations team works from.\n\nEverything is server-rendered and phone-first, because that is where the booking happens: a sticky contact bar carrying phone, email and address sits above the navigation, WhatsApp is one tap from any page including the confirmation, and photography ships as WebP off a hashed public disk so a gallery-heavy hotel page still opens fast on a hotel network.",
+                'stack' => [
+                    ['group' => 'Backend', 'items' => ['Laravel', 'Blade']],
+                    ['group' => 'Booking', 'items' => ['Availability', 'Reservation refs', 'Deposit split']],
+                    ['group' => 'Media', 'items' => ['WebP', 'Hashed public disk']],
+                    ['group' => 'Contact', 'items' => ['WhatsApp', 'Bank transfer']],
+                ],
+                'tags' => ['Laravel', 'Booking System', 'Hotels', 'PHP'],
+                'icon' => 'calendar',
+                'color' => 'from-yellow-500 to-amber-700',
+                'image' => '/images/projects/hotel-benizia/rooms.jpg',
+                'screenshots' => [
+                    [
+                        'path' => '/images/projects/hotel-benizia/rooms.jpg',
+                        'caption' => 'Five room categories with per-night rate, occupancy and floor area — and the bundle stated on the page: breakfast, pool, gym.',
+                    ],
+                    [
+                        'path' => '/images/projects/hotel-benizia/apartments.jpg',
+                        'caption' => 'HB Apartments: the serviced-apartment line as its own product family, with per-unit availability rather than a room type.',
+                    ],
+                    [
+                        'path' => '/images/projects/hotel-benizia/booking-success.jpg',
+                        'caption' => 'The confirmation. Reference, nights, total, the ₦84,000 commitment fee and the balance at check-in — one page the guest and the front desk both read.',
+                    ],
+                ],
+                'demo_links' => [
+                    [
+                        'platform' => 'web',
+                        'label' => 'Open the live rooms',
+                        'url' => 'https://hotelbenizia.ng/rooms',
+                        'note' => 'Real inventory and real rates — no seeded demo data.',
+                    ],
+                    [
+                        'platform' => 'web',
+                        'label' => 'See a confirmation',
+                        'url' => 'https://hotelbenizia.ng/booking/success/HB-24354',
+                        'note' => 'A booking I placed myself, so the whole receipt screen is public: reference, fee split and payment method.',
+                    ],
+                ],
+                'demo_steps' => [
+                    'Set check-in and check-out in the hero bar on the home page, then hit Check Availability — the search carries the dates through to the rooms.',
+                    'Compare the Deluxe Classic with the Presidential Suite. Rate, occupancy and square metres change together, which is the point: the guest is buying a size of stay, not a label.',
+                    'Start a booking and read the confirmation: total stay, the 40% commitment fee due now, the balance at check-in, and the bank-transfer instructions that go with them.',
+                ],
+                'link' => 'https://hotelbenizia.ng',
+                'github' => '#', // private repo
+            ],
 
             /*
             |------------------------------------------------------------------
             | Other work
             |------------------------------------------------------------------
             */
+            [
+                'title' => 'Zebify Realtors — Property Marketplace',
+                'slug' => 'zebify-realtors',
+                'description' => 'A property marketplace for a Lagos agency: verified listings, multi-axis search, an NGN/USD toggle, installment plans and bookable video walkthroughs.',
+                'body' => "Land and off-plan property is sold on evidence, so the listing model carries it: each property has a status badge (Move-In Ready, Pre-Launch Gazette, Promo Offer), a spec line of beds, baths and built area, and a struck-through actual price beside the pre-launch figure. A \"Survey & Root of Title Verified\" assurance line sits above the results, and detail pages lead with the documentation itself — Governor's Consent and approved building plan, charted free of government committed acquisition.\n\nSearch is the product. Free text runs alongside city, type, budget and beds-or-land selects, quick-filter chips (Land, Houses, Villas, Apartments, Commercial), a sort order and a saved list, all server-rendered against ten verified listings. Prices switch between ₦ NGN and $ USD for diaspora buyers, who are also offered the inspection desk as a choice — physical site visit or live video tour — plus installment tables per plot size and a downloadable flyer that zooms.",
+                'tags' => ['Real Estate', 'Search & Filters', 'Multi-currency', 'Video Tours'],
+                'icon' => 'map-pin',
+                'color' => 'from-lime-500 to-emerald-600',
+                'image' => '/images/projects/zebify-realtors/home.jpg',
+                'link' => 'https://zebifyrealtors.com',
+                'github' => '#', // private repo
+            ],
+            [
+                'title' => 'JesPearl Private GP Clinic',
+                'slug' => 'jespearl-private-gp',
+                'description' => 'A private GP practice in Worcester: three consultation types, booking delegated to the clinic\'s existing system, image performance and UK GDPR consent.',
+                'body' => "A same-day private GP site has one job — get the patient booked in before they give up. Telephone, face-to-face and home-visit consultations are each framed as their own service, backed by the practical answers that actually decide it: opening hours, whether you must leave your NHS GP (you don\'t), and an explicit statement that this is not an emergency service.\n\nAppointments are delegated to the practice\'s existing booking provider rather than rebuilt, because a doctor\'s diary is the wrong thing to invent. The rest is the unglamorous layer that decides whether a medical site is trustworthy: Optimole for responsive images, a static map for the Worcester location, a cookie notice and a UK GDPR consent line on the enquiry form, and patient reviews presented as verified.",
+                'tags' => ['WordPress', 'Performance', 'UK GDPR', 'Integration'],
+                'icon' => 'phone',
+                'color' => 'from-slate-500 to-blue-600',
+                // No image yet: drop a capture at public/images/projects/jespearl-gp/home.jpg
+                // and point 'image' at /images/projects/jespearl-gp/home.jpg to light up the tile.
+                'image' => null,
+                'link' => 'https://jpprivategp.co.uk',
+                'github' => '#', // client-managed theme
+            ],
             [
                 'title' => 'REIGNITE — Sales Funnel Landing Page',
                 'description' => 'A high-converting, single-page book/course sales funnel — hero with a 3D book mockup, social proof, chapter previews, pricing tiers, a 60-day guarantee and a live countdown. Built and hosted right here on this site.',
@@ -238,6 +320,10 @@ class ProjectSeeder extends Seeder
             ],
             [
                 'title' => 'Hair Salon & Beauty Store',
+                // Home shows six tiles (HomeController::take(6)), so the two hand-coded
+                // static sites step out of that grid and stay on /projects — otherwise
+                // adding client work here would silently push RubiVest off the page.
+                'featured' => false,
                 'description' => 'A modern online hair and beauty shop where customers can browse styles and products and place orders through a clean storefront.',
                 'body' => "An e-commerce storefront for a hair salon and beauty brand. It showcases hairstyles, products and services with a clean, modern design that builds trust and encourages customers to buy online or get in touch.\n\nBuilt as a fast, responsive front-end, the site focuses on strong visual presentation and an easy browsing experience across phones, tablets and desktops.",
                 'tags' => ['HTML', 'CSS', 'JavaScript', 'Responsive'],
@@ -249,6 +335,7 @@ class ProjectSeeder extends Seeder
             ],
             [
                 'title' => 'Cleaning Service Website',
+                'featured' => false,
                 'description' => 'A conversion-focused marketing website for a professional cleaning company, designed to showcase services and generate booking enquiries.',
                 'body' => "A marketing website for a professional cleaning company. It presents the company's services, builds credibility and makes it easy for visitors to request a quote or book a cleaning.\n\nThe site is responsive and fast, with a clear layout and strong calls to action that guide visitors toward getting in touch.",
                 'tags' => ['HTML', 'CSS', 'JavaScript', 'Web Design'],
