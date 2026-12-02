@@ -28,3 +28,4 @@ Homestead.yaml
 Thumbs.db
 /dist
 /dist-local
+/.php

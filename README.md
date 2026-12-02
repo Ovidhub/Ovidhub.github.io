@@ -142,6 +142,29 @@ S3, nginx. Export with `APP_URL` set to that host's URL and upload the folder.
 A Cloudflare Pages workflow lived at `.github/workflows/deploy-pages.yml` before
 commit `57ffcdf` if you want it back.
 
+### Deploying to Vercel
+
+Vercel's build image ships no PHP, so [`scripts/vercel-build.sh`](scripts/vercel-build.sh)
+fetches a self-contained PHP 8.3 CLI (with Composer) from the npm registry, runs
+this same export against a throwaway SQLite database, and hands Vercel a `dist/`
+of plain files. [`vercel.json`](vercel.json) wires that up: no serverless functions
+and no runtime, so the deployment is static hosting and stays inside the free tier.
+
+1. On Vercel: **Add New → Project**, import this repository.
+2. Leave **Framework Preset** on *Other* — the install command, build command and
+   output directory all come from `vercel.json`. Nothing to type by hand.
+3. Optionally set a **`CONTACT_FORM_ENDPOINT`** project environment variable.
+4. Deploy. Pushes to `main` (or your chosen production branch) redeploy it.
+
+`APP_URL` is read from `VERCEL_PROJECT_PRODUCTION_URL` / `VERCEL_URL`, so canonical,
+Open Graph and sitemap links match the domain the deployment is served from. The
+first deployment of a project also has to land on a domain **root** — see the note
+above; `https://<project>.vercel.app` and any custom domain both qualify.
+
+> **Gotcha:** `composer.lock` must be committed, and the export fails the build if
+> any route renders non-200 — a broken seeder shows up as a failed deployment
+> rather than a half-built site.
+
 ### The contact form
 
 A static host can't run the Laravel contact controller. Set
